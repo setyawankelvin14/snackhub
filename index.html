@@ -1,0 +1,935 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="SnackHub — Teman Ngemil Kapan Saja! Toko online makanan ringan modern dengan pilihan camilan renyah, pedas, manis, dan paket hemat harga terjangkau.">
+  <title>SnackHub — Teman Ngemil Kapan Saja!</title>
+
+  <!-- Google Fonts: Plus Jakarta Sans & Poppins -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- Top Announcement Bar -->
+  <div class="announcement-bar" role="region" aria-label="Informasi Promo">
+    <div class="container announcement-inner">
+      <span>Gratis Ongkir untuk pembelian minimal <strong>Rp50.000</strong> — Yuk borong camilan favoritmu!</span>
+      <button type="button" class="announcement-link" data-action="go-products">Belanja Sekarang →</button>
+    </div>
+  </div>
+
+  <!-- Navbar -->
+  <header class="navbar" id="navbar">
+    <div class="container navbar-inner">
+      <a href="#home" class="brand" data-nav="home" aria-label="SnackHub Beranda">
+        <span class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="36" height="36" rx="10" fill="#F97316"/>
+            <path d="M11 14.5C11 11.4624 13.4624 9 16.5 9H19.5C22.5376 9 25 11.4624 25 14.5V23.5C25 25.433 23.433 27 21.5 27H14.5C12.567 27 11 25.433 11 23.5V14.5Z" fill="#FFF8EF"/>
+            <path d="M13 13.5H23" stroke="#F97316" stroke-width="2.2" stroke-linecap="round"/>
+            <circle cx="15.5" cy="19" r="1.6" fill="#F97316"/>
+            <circle cx="20.5" cy="18" r="1.3" fill="#3B2314"/>
+            <circle cx="18" cy="22.2" r="1.5" fill="#F97316"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">Snack<span>Hub</span></span>
+          <span class="brand-tagline">Teman Ngemil Kapan Saja!</span>
+        </span>
+      </a>
+
+      <nav class="nav-menu" id="navMenu" aria-label="Navigasi Utama">
+        <a href="#home" class="nav-link active" data-nav="home">Home</a>
+        <a href="#products" class="nav-link" data-nav="products">Produk</a>
+        <a href="#about" class="nav-link" data-nav="about">Tentang Kami</a>
+        <a href="#contact" class="nav-link" data-nav="contact">Kontak</a>
+        <a href="#history" class="nav-link mobile-only-nav" data-nav="history">Riwayat Pesanan</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" class="btn-icon-text history-btn" id="historyNavBtn" data-nav="history" title="Riwayat Transaksi">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+            <polyline points="14 2 14 8 20 8"/>
+            <line x1="16" y1="13" x2="8" y2="13"/>
+            <line x1="16" y1="17" x2="8" y2="17"/>
+          </svg>
+          <span class="btn-label">Riwayat</span>
+          <span class="badge-pill subtle" id="historyCountBadge">0</span>
+        </button>
+
+        <button type="button" class="cart-trigger" id="cartTriggerBtn" aria-label="Buka Keranjang Belanja">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="9" cy="21" r="1"/>
+            <circle cx="20" cy="21" r="1"/>
+            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
+          </svg>
+          <span class="cart-trigger-text">Keranjang</span>
+          <span class="cart-badge" id="cartCountBadge">0</span>
+        </button>
+
+        <button type="button" class="hamburger-btn" id="hamburgerBtn" aria-label="Buka Menu Navigasi" aria-expanded="false">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="appMain">
+    <!-- ==================== VIEW: HOME ==================== -->
+    <section id="view-home" class="app-view active" aria-labelledby="heroHeadline">
+      <!-- Hero Section -->
+      <div class="hero-section">
+        <div class="container hero-grid">
+          <div class="hero-content">
+            <span class="hero-badge">
+              <span class="pulse-dot" aria-hidden="true"></span>
+              Teman Ngemil Kapan Saja!
+            </span>
+            <h1 id="heroHeadline" class="hero-title">
+              Waktunya Ngemil,<br><span>Tanpa Ribet!</span>
+            </h1>
+            <p class="hero-description">
+              SnackHub menghadirkan pilihan makanan ringan renyah, pedas, gurih, hingga manis favorit anak muda Indonesia. Kemasan higienis, harga ramah kantong mulai Rp10.000, siap antar ke rumahmu.
+            </p>
+            <div class="hero-cta-group">
+              <button type="button" class="btn btn-primary btn-lg" data-nav="products">
+                Belanja Sekarang
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="5" y1="12" x2="19" y2="12"/>
+                  <polyline points="12 5 19 12 12 19"/>
+                </svg>
+              </button>
+              <button type="button" class="btn btn-outline btn-lg" id="scrollBestSellerBtn">
+                Lihat Produk Terlaris
+              </button>
+            </div>
+            <div class="hero-stats">
+              <div class="stat-item">
+                <strong>8+ Varian</strong>
+                <span>Snack Pilihan</span>
+              </div>
+              <div class="stat-divider" aria-hidden="true"></div>
+              <div class="stat-item">
+                <strong>4.9 / 5.0</strong>
+                <span>Rating Pelanggan</span>
+              </div>
+              <div class="stat-divider" aria-hidden="true"></div>
+              <div class="stat-item">
+                <strong>Mulai Rp10rb</strong>
+                <span>Harga Terjangkau</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-visual">
+            <div class="hero-image-frame">
+              <img src="assets/images/hero-snacks.jpg" alt="Aneka camilan lezat SnackHub seperti keripik singkong, makaroni pedas, popcorn caramel, dan cookies cokelat" class="hero-img">
+              <div class="floating-card floating-top">
+                <span class="floating-icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="#F97316">
+                    <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                  </svg>
+                </span>
+                <div>
+                  <strong>100% Fresh</strong>
+                  <small>Renyah &amp; Higienis</small>
+                </div>
+              </div>
+              <div class="floating-card floating-bottom">
+                <span class="floating-tag">BEST DEAL</span>
+                <div>
+                  <strong>Paket Mix Snack</strong>
+                  <small>Hanya Rp35.000</small>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Banner Promosi -->
+      <div class="section-sm">
+        <div class="container">
+          <div class="promo-banner">
+            <div class="promo-content">
+              <span class="promo-pill">PROMO SPESIAL SNACKHUB</span>
+              <h2>Bundling Hemat &amp; Gratis Ongkir!</h2>
+              <p>
+                Ngemil bareng teman jadi makin seru dengan <strong>Paket Mix Snack</strong> cuma <strong>Rp35.000</strong>. Belanja minimal Rp50.000 otomatis dapat <strong>Gratis Ongkir</strong>!
+              </p>
+              <div class="promo-actions">
+                <button type="button" class="btn btn-white" id="promoAddMixBtn">
+                  Tambah Paket Mix ke Keranjang
+                </button>
+                <button type="button" class="btn btn-ghost-light" id="promoFilterPaketBtn">
+                  Lihat Paket Hemat
+                </button>
+              </div>
+            </div>
+            <div class="promo-image-wrap">
+              <img src="assets/images/paket-mix-snack.jpg" alt="Paket Mix Snack Hemat SnackHub">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Kategori Produk -->
+      <div class="section">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <span class="section-eyebrow">Jelajahi Rasa</span>
+              <h2 class="section-title">Kategori Produk</h2>
+            </div>
+            <button type="button" class="link-btn" data-nav="products">
+              Semua Kategori →
+            </button>
+          </div>
+
+          <div class="category-grid" id="homeCategoryGrid">
+            <button type="button" class="category-card" data-category-jump="all">
+              <div class="category-icon cat-all">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></svg>
+              </div>
+              <h3>Semua Snack</h3>
+              <p>8 Varian Lengkap</p>
+            </button>
+
+            <button type="button" class="category-card" data-category-jump="Gurih & Renyah">
+              <div class="category-icon cat-savory">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a10 10 0 1 0 10 10 4 4 0 0 1-5-5 4 4 0 0 1-5-5"/><path d="M8.5 8.5v.01"/><path d="M16 15.5v.01"/><path d="M12 12v.01"/></svg>
+              </div>
+              <h3>Gurih &amp; Renyah</h3>
+              <p>Singkong, Keju, Kacang</p>
+            </button>
+
+            <button type="button" class="category-card" data-category-jump="Pedas">
+              <div class="category-icon cat-spicy">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>
+              </div>
+              <h3>Pedas Nampol</h3>
+              <p>Makaroni &amp; Basreng</p>
+            </button>
+
+            <button type="button" class="category-card" data-category-jump="Manis">
+              <div class="category-icon cat-sweet">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21a9 9 0 1 0-9-9c0 4.97 4.03 9 9 9z"/><path d="M9 9h.01"/><path d="M15 9h.01"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/></svg>
+              </div>
+              <h3>Manis &amp; Kue</h3>
+              <p>Cookies &amp; Popcorn</p>
+            </button>
+
+            <button type="button" class="category-card" data-category-jump="Paket Hemat">
+              <div class="category-icon cat-bundle">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+              </div>
+              <h3>Paket Hemat</h3>
+              <p>Mix Snack Komplit</p>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Produk Terlaris -->
+      <div class="section section-tinted" id="best-sellers-section">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <span class="section-eyebrow">Paling Banyak Dicari</span>
+              <h2 class="section-title">Produk Terlaris</h2>
+            </div>
+            <button type="button" class="btn btn-outline" data-nav="products">
+              Lihat Semua Produk →
+            </button>
+          </div>
+
+          <div class="products-grid" id="bestSellersGrid">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Keunggulan SnackHub -->
+      <div class="section">
+        <div class="container">
+          <div class="section-header centered">
+            <span class="section-eyebrow">Kenapa Memilih Kami?</span>
+            <h2 class="section-title">Keunggulan SnackHub</h2>
+            <p class="section-subtitle">Kami berkomitmen memberikan pengalaman ngemil terbaik dari kualitas bahan hingga layanan pengiriman.</p>
+          </div>
+
+          <div class="features-grid">
+            <article class="feature-card">
+              <div class="feature-icon">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+              </div>
+              <h3>Selalu Fresh &amp; Higienis</h3>
+              <p>Setiap camilan dikemas rapat menggunakan standing pouch food-grade agar kerenyahan tetap terjaga.</p>
+            </article>
+
+            <article class="feature-card">
+              <div class="feature-icon">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8"/><path d="M12 18V6"/></svg>
+              </div>
+              <h3>Harga Ramah Kantong</h3>
+              <p>Camilan berkualitas mulai dari Rp10.000, cocok untuk mahasiswa, pekerja, maupun stok camilan keluarga.</p>
+            </article>
+
+            <article class="feature-card">
+              <div class="feature-icon">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="3" width="15" height="13" rx="2"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+              </div>
+              <h3>Pengiriman Cepat &amp; Aman</h3>
+              <p>Dilapisi bubble wrap tebal agar snack tidak remuk saat sampai di tanganmu, plus opsi COD.</p>
+            </article>
+
+            <article class="feature-card">
+              <div class="feature-icon">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+              </div>
+              <h3>Pelayanan Ramah</h3>
+              <p>Pemesanan online mudah tanpa ribet dan tim CS kami siap membantu lewat WhatsApp kapan saja.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+
+      <!-- Testimoni & Feedback Pelanggan -->
+      <div class="section section-tinted" id="testimoni-section">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <span class="section-eyebrow">Kata Mereka</span>
+              <h2 class="section-title">Testimoni &amp; Feedback Pelanggan</h2>
+            </div>
+            <div class="rating-summary-pill" id="averageRatingPill">
+              <span class="star-gold">★</span>
+              <strong>4.9</strong>
+              <span>dari <span id="totalReviewCount">3</span> ulasan</span>
+            </div>
+          </div>
+
+          <div class="testimonials-layout">
+            <!-- Daftar Testimoni -->
+            <div class="testimonials-list" id="testimonialsList">
+              <!-- Rendered by JS -->
+            </div>
+
+            <!-- Form Feedback Pelanggan -->
+            <div class="feedback-form-card">
+              <h3>Bagikan Pengalamanmu</h3>
+              <p class="form-helper">Sudah mencoba camilan SnackHub? Tulis ulasanmu di bawah ini!</p>
+
+              <form id="feedbackForm" novalidate>
+                <div class="form-group">
+                  <label for="feedbackName">Nama Lengkap <span class="req">*</span></label>
+                  <input type="text" id="feedbackName" placeholder="Contoh: Rina Putri" maxlength="60" required>
+                  <span class="field-error" id="feedbackNameError"></span>
+                </div>
+
+                <div class="form-group">
+                  <label>Rating Bintang (1–5) <span class="req">*</span></label>
+                  <div class="star-rating-input" id="starRatingInput" role="radiogroup" aria-label="Pilih rating bintang">
+                    <button type="button" class="star-btn active" data-rating="1" aria-label="1 Bintang">★</button>
+                    <button type="button" class="star-btn active" data-rating="2" aria-label="2 Bintang">★</button>
+                    <button type="button" class="star-btn active" data-rating="3" aria-label="3 Bintang">★</button>
+                    <button type="button" class="star-btn active" data-rating="4" aria-label="4 Bintang">★</button>
+                    <button type="button" class="star-btn active" data-rating="5" aria-label="5 Bintang">★</button>
+                    <span class="star-rating-label" id="starRatingLabel">5 / 5 (Sangat Puas)</span>
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label for="feedbackComment">Komentar / Ulasan <span class="req">*</span></label>
+                  <textarea id="feedbackComment" rows="3" placeholder="Ceritakan rasa snack favoritmu..." maxlength="300" required></textarea>
+                  <span class="field-error" id="feedbackCommentError"></span>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-full">
+                  Kirim Feedback
+                </button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW: KATALOG PRODUK ==================== -->
+    <section id="view-products" class="app-view" aria-labelledby="catalogTitle">
+      <div class="page-header">
+        <div class="container">
+          <span class="section-eyebrow">Katalog Resmi</span>
+          <h1 id="catalogTitle">Semua Produk SnackHub</h1>
+          <p>Temukan camilan favoritmu — renyah, gurih, pedas, hingga manis dengan harga terbaik.</p>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="container">
+          <!-- Controls: Search, Category Pills, Sort -->
+          <div class="catalog-toolbar">
+            <div class="search-box">
+              <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+              </svg>
+              <input type="search" id="productSearchInput" placeholder="Cari keripik, makaroni, cookies..." aria-label="Cari produk snack">
+              <button type="button" class="search-clear-btn" id="clearSearchBtn" aria-label="Hapus pencarian" hidden>×</button>
+            </div>
+
+            <div class="sort-box">
+              <label for="productSortSelect" class="sr-only">Urutkan produk</label>
+              <select id="productSortSelect" aria-label="Urutkan produk">
+                <option value="featured">Urutkan: Unggulan</option>
+                <option value="price-asc">Harga: Termurah</option>
+                <option value="price-desc">Harga: Termahal</option>
+                <option value="name-asc">Nama: A - Z</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="category-pills" id="catalogCategoryPills" role="tablist" aria-label="Filter kategori produk">
+            <button type="button" class="pill-btn active" data-category="all">Semua</button>
+            <button type="button" class="pill-btn" data-category="Gurih & Renyah">Gurih &amp; Renyah</button>
+            <button type="button" class="pill-btn" data-category="Pedas">Pedas</button>
+            <button type="button" class="pill-btn" data-category="Manis">Manis</button>
+            <button type="button" class="pill-btn" data-category="Paket Hemat">Paket Hemat</button>
+          </div>
+
+          <div class="catalog-meta">
+            <span id="catalogResultCount">Menampilkan 8 produk</span>
+          </div>
+
+          <div class="products-grid" id="catalogProductsGrid">
+            <!-- Rendered by JS -->
+          </div>
+
+          <!-- Empty State Catalog -->
+          <div class="empty-state" id="catalogEmptyState" hidden>
+            <div class="empty-icon" aria-hidden="true">
+              <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+            </div>
+            <h3>Produk Tidak Ditemukan</h3>
+            <p>Maaf, snack yang kamu cari belum tersedia untuk kata kunci atau kategori tersebut.</p>
+            <button type="button" class="btn btn-primary" id="resetCatalogFilterBtn">Reset Pencarian &amp; Filter</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW: TENTANG KAMI ==================== -->
+    <section id="view-about" class="app-view" aria-labelledby="aboutTitle">
+      <div class="page-header">
+        <div class="container">
+          <span class="section-eyebrow">Tentang Kami</span>
+          <h1 id="aboutTitle">Mengenal Lebih Dekat SnackHub</h1>
+          <p>Hadir sebagai teman ngemil kapan saja dengan pilihan camilan lezat dan harga bersahabat.</p>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="container">
+          <div class="about-grid">
+            <div class="about-media">
+              <img src="assets/images/hero-snacks.jpg" alt="Beragam camilan unggulan SnackHub">
+              <div class="about-badge-card">
+                <strong>Digital Entrepreneurship</strong>
+                <span>Project E-Commerce Toko Snack Modern</span>
+              </div>
+            </div>
+
+            <div class="about-content">
+              <span class="section-eyebrow">Profil Bisnis</span>
+              <h2>Teman Setia di Setiap Momen Santai</h2>
+              <p>
+                <strong>SnackHub</strong> adalah toko makanan ringan online yang berdiri dengan semangat menghadirkan camilan berkualitas untuk menemani aktivitas harian — mulai dari mengerjakan tugas kuliah, bekerja dari rumah, hingga berkumpul bersama keluarga dan sahabat.
+              </p>
+              <p>
+                Kami mengkurasi berbagai makanan ringan favorit mulai dari rasa tradisional yang gurih hingga varian pedas dan manis kekinian. Setiap produk dikemas higienis dengan harga transparan agar siapa pun dapat menikmati camilan lezat tanpa ribet.
+              </p>
+
+              <div class="about-highlights">
+                <div class="highlight-box">
+                  <strong>8+</strong>
+                  <span>Varian Camilan</span>
+                </div>
+                <div class="highlight-box">
+                  <strong>100%</strong>
+                  <span>Kemasan Higienis</span>
+                </div>
+                <div class="highlight-box">
+                  <strong>COD &amp; E-Wallet</strong>
+                  <span>Pembayaran Mudah</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Visi & Misi -->
+          <div class="vision-mission-grid">
+            <article class="vm-card vision-card">
+              <div class="vm-icon" aria-hidden="true">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+              </div>
+              <h3>Visi SnackHub</h3>
+              <p>
+                “Menjadi toko makanan ringan online yang mudah dijangkau, terpercaya, dan menyediakan camilan dengan harga terjangkau.”
+              </p>
+            </article>
+
+            <article class="vm-card mission-card">
+              <div class="vm-icon" aria-hidden="true">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+              </div>
+              <h3>Misi SnackHub</h3>
+              <ul class="mission-list">
+                <li>Menyediakan makanan ringan dengan berbagai pilihan.</li>
+                <li>Memberikan pelayanan yang ramah.</li>
+                <li>Menawarkan harga yang kompetitif.</li>
+                <li>Mempermudah pelanggan dalam melakukan pemesanan online.</li>
+              </ul>
+            </article>
+          </div>
+
+          <div class="about-cta-banner">
+            <div>
+              <h3>Siap Mencoba Camilan Favoritmu?</h3>
+              <p>Jelajahi katalog lengkap kami atau baca ulasan jujur dari pelanggan setia SnackHub.</p>
+            </div>
+            <div class="about-cta-actions">
+              <button type="button" class="btn btn-primary" data-nav="products">Lihat Katalog Produk</button>
+              <button type="button" class="btn btn-outline" id="aboutToTestimonialsBtn">Tulis Testimoni</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW: KONTAK ==================== -->
+    <section id="view-contact" class="app-view" aria-labelledby="contactTitle">
+      <div class="page-header">
+        <div class="container">
+          <span class="section-eyebrow">Hubungi Kami</span>
+          <h1 id="contactTitle">Kontak &amp; Informasi SnackHub</h1>
+          <p>Ada pertanyaan tentang produk, stok, atau pesanan? Tim SnackHub siap membantumu.</p>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="container">
+          <div class="contact-grid">
+            <!-- Info Kontak -->
+            <div class="contact-info-card">
+              <div class="contact-brand-header">
+                <h3>SnackHub</h3>
+                <span class="promo-pill">Teman Ngemil Kapan Saja!</span>
+              </div>
+              <p class="contact-desc">
+                Toko makanan ringan online terpercaya yang menyediakan aneka camilan renyah, pedas, dan manis dengan kemasan higienis serta pengiriman cepat ke seluruh Indonesia.
+              </p>
+
+              <div class="contact-items">
+                <div class="contact-item">
+                  <div class="contact-item-icon">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                  </div>
+                  <div>
+                    <small>Email Resmi (Demo)</small>
+                    <a href="mailto:snackhub@example.com">snackhub@example.com</a>
+                  </div>
+                </div>
+
+                <div class="contact-item">
+                  <div class="contact-item-icon">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                  </div>
+                  <div>
+                    <small>WhatsApp Customer Service</small>
+                    <span>+62 812-3456-7890 (Demo)</span>
+                  </div>
+                </div>
+
+                <div class="contact-item">
+                  <div class="contact-item-icon">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                  </div>
+                  <div>
+                    <small>Jam Operasional</small>
+                    <span>Senin – Sabtu: 08.00 – 21.00 WIB</span>
+                    <span class="sub-hours">Minggu &amp; Libur: 10.00 – 18.00 WIB</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="contact-actions-row">
+                <a href="https://wa.me/6281234567890?text=Halo%20SnackHub!%20Saya%20ingin%20bertanya%20tentang%20produk%20snack." target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+                  Chat via WhatsApp
+                </a>
+              </div>
+
+              <div class="social-links-box">
+                <span>Ikuti Media Sosial Kami:</span>
+                <div class="social-buttons">
+                  <a href="https://instagram.com/snackhub.id" target="_blank" rel="noopener noreferrer" class="social-pill">
+                    Instagram (@snackhub.id)
+                  </a>
+                  <a href="https://tiktok.com/@snackhub.id" target="_blank" rel="noopener noreferrer" class="social-pill">
+                    TikTok (@snackhub.id)
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <!-- Form Pesan Cepat -->
+            <div class="contact-form-card">
+              <h3>Kirim Pesan Langsung</h3>
+              <p class="form-helper">Punya request paket acara, reseller, atau pertanyaan lainnya? Kirim pesan di sini.</p>
+
+              <form id="contactForm" novalidate>
+                <div class="form-group">
+                  <label for="contactName">Nama Kamu <span class="req">*</span></label>
+                  <input type="text" id="contactName" placeholder="Masukkan nama lengkap" required>
+                  <span class="field-error" id="contactNameError"></span>
+                </div>
+
+                <div class="form-group">
+                  <label for="contactEmail">Email / WhatsApp <span class="req">*</span></label>
+                  <input type="text" id="contactEmail" placeholder="Contoh: nama@email.com atau 0812..." required>
+                  <span class="field-error" id="contactEmailError"></span>
+                </div>
+
+                <div class="form-group">
+                  <label for="contactMessage">Pesan <span class="req">*</span></label>
+                  <textarea id="contactMessage" rows="4" placeholder="Tulis pertanyaan atau pesanmu untuk tim SnackHub..." required></textarea>
+                  <span class="field-error" id="contactMessageError"></span>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-full">Kirim Pesan</button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW: CHECKOUT ==================== -->
+    <section id="view-checkout" class="app-view" aria-labelledby="checkoutTitle">
+      <div class="page-header compact">
+        <div class="container">
+          <button type="button" class="back-link" data-nav="products">← Kembali Belanja</button>
+          <h1 id="checkoutTitle">Checkout Pesanan</h1>
+          <p>Lengkapi data pengiriman dan pilih metode pembayaran untuk menyelesaikan simulasi pesanan.</p>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="container">
+          <div id="checkoutEmptyState" class="empty-state" hidden>
+            <div class="empty-icon" aria-hidden="true">
+              <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+            </div>
+            <h3>Keranjang Belanjamu Kosong</h3>
+            <p>Tambahkan camilan favoritmu terlebih dahulu sebelum melanjutkan ke halaman checkout.</p>
+            <button type="button" class="btn btn-primary" data-nav="products">Belanja Sekarang</button>
+          </div>
+
+          <div class="checkout-layout" id="checkoutContent">
+            <!-- Form Pengiriman & Pembayaran -->
+            <form class="checkout-form-card" id="checkoutForm" novalidate>
+              <h2>Data Pengiriman</h2>
+
+              <div class="form-group">
+                <label for="customerName">Nama Lengkap <span class="req">*</span></label>
+                <input type="text" id="customerName" placeholder="Contoh: Budi Santoso" autocomplete="name" required>
+                <span class="field-error" id="customerNameError"></span>
+              </div>
+
+              <div class="form-group">
+                <label for="customerPhone">Nomor WhatsApp <span class="req">*</span></label>
+                <input type="tel" id="customerPhone" placeholder="Contoh: 081234567890" autocomplete="tel" required>
+                <span class="field-error" id="customerPhoneError"></span>
+              </div>
+
+              <div class="form-group">
+                <label for="customerAddress">Alamat Pengiriman Lengkap <span class="req">*</span></label>
+                <textarea id="customerAddress" rows="3" placeholder="Nama jalan, nomor rumah, RT/RW, kecamatan, kota, kode pos" required></textarea>
+                <span class="field-error" id="customerAddressError"></span>
+              </div>
+
+              <div class="form-group">
+                <label for="orderNotes">Catatan Pesanan <span class="optional">(Opsional)</span></label>
+                <input type="text" id="orderNotes" placeholder="Contoh: Tolong bungkus ekstra bubble wrap / titip di satpam">
+              </div>
+
+              <div class="form-divider"></div>
+
+              <h2>Metode Pembayaran (Simulasi)</h2>
+              <div class="payment-options" role="radiogroup" aria-label="Metode Pembayaran">
+                <label class="payment-card">
+                  <input type="radio" name="paymentMethod" value="Transfer Bank" checked>
+                  <div class="payment-card-body">
+                    <div class="payment-title">
+                      <strong>Transfer Bank</strong>
+                      <span class="payment-badge">BCA / Mandiri / BRI</span>
+                    </div>
+                    <small>Verifikasi otomatis (simulasi) — status awal Menunggu Pembayaran.</small>
+                  </div>
+                </label>
+
+                <label class="payment-card">
+                  <input type="radio" name="paymentMethod" value="E-Wallet">
+                  <div class="payment-card-body">
+                    <div class="payment-title">
+                      <strong>E-Wallet</strong>
+                      <span class="payment-badge">GoPay / OVO / DANA / QRIS</span>
+                    </div>
+                    <small>Pembayaran instan lewat dompet digital (simulasi).</small>
+                  </div>
+                </label>
+
+                <label class="payment-card">
+                  <input type="radio" name="paymentMethod" value="COD">
+                  <div class="payment-card-body">
+                    <div class="payment-title">
+                      <strong>COD (Bayar di Tempat)</strong>
+                      <span class="payment-badge">Tunai ke Kurir</span>
+                    </div>
+                    <small>Bayar langsung saat paket camilan tiba — pesanan langsung diproses!</small>
+                  </div>
+                </label>
+              </div>
+              <span class="field-error" id="paymentMethodError"></span>
+
+              <button type="submit" class="btn btn-primary btn-lg btn-full checkout-submit-btn" id="placeOrderBtn">
+                <span class="btn-text">Buat Pesanan</span>
+                <span class="btn-spinner" aria-hidden="true" hidden></span>
+              </button>
+            </form>
+
+            <!-- Ringkasan Pesanan -->
+            <aside class="checkout-summary-card" aria-label="Ringkasan Pesanan">
+              <h2>Ringkasan Pesanan</h2>
+              <div class="summary-items" id="checkoutSummaryItems">
+                <!-- Rendered by JS -->
+              </div>
+
+              <div class="summary-totals">
+                <div class="summary-row">
+                  <span>Jumlah Barang</span>
+                  <strong id="checkoutTotalItems">0 pcs</strong>
+                </div>
+                <div class="summary-row">
+                  <span>Subtotal Produk</span>
+                  <strong id="checkoutSubtotal">Rp0</strong>
+                </div>
+                <div class="summary-row">
+                  <span>Ongkos Kirim</span>
+                  <strong id="checkoutShipping">Rp10.000</strong>
+                </div>
+                <p class="shipping-note" id="checkoutShippingNote">Gratis ongkir untuk belanja minimal Rp50.000!</p>
+                <div class="summary-row total">
+                  <span>Total Pembayaran</span>
+                  <strong id="checkoutGrandTotal">Rp0</strong>
+                </div>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW: KONFIRMASI PESANAN ==================== -->
+    <section id="view-confirmation" class="app-view" aria-labelledby="confirmationTitle">
+      <div class="section">
+        <div class="container">
+          <div class="confirmation-card" id="confirmationContainer">
+            <!-- Rendered dynamically by JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW: RIWAYAT TRANSAKSI ==================== -->
+    <section id="view-history" class="app-view" aria-labelledby="historyTitle">
+      <div class="page-header compact">
+        <div class="container">
+          <button type="button" class="back-link" data-nav="home">← Kembali ke Home</button>
+          <h1 id="historyTitle">Riwayat Transaksi</h1>
+          <p>Semua simulasi pesanan yang pernah kamu buat tersimpan secara lokal di browser ini.</p>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="container">
+          <div class="history-toolbar" id="historyToolbar" hidden>
+            <span id="historySummaryText">0 transaksi tersimpan</span>
+            <button type="button" class="btn btn-outline-danger btn-sm" id="clearHistoryBtn">Hapus Semua Riwayat</button>
+          </div>
+
+          <div class="history-list" id="historyList">
+            <!-- Rendered by JS -->
+          </div>
+
+          <div class="empty-state" id="historyEmptyState" hidden>
+            <div class="empty-icon" aria-hidden="true">
+              <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+            </div>
+            <h3>Belum Ada Riwayat Transaksi</h3>
+            <p>Pesanan yang kamu buat melalui halaman checkout akan otomatis tercatat di sini.</p>
+            <button type="button" class="btn btn-primary" data-nav="products">Mulai Belanja Sekarang</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="#home" class="brand footer-logo" data-nav="home">
+            <span class="brand-icon" aria-hidden="true">
+              <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect width="36" height="36" rx="10" fill="#F97316"/>
+                <path d="M11 14.5C11 11.4624 13.4624 9 16.5 9H19.5C22.5376 9 25 11.4624 25 14.5V23.5C25 25.433 23.433 27 21.5 27H14.5C12.567 27 11 25.433 11 23.5V14.5Z" fill="#FFF8EF"/>
+                <path d="M13 13.5H23" stroke="#F97316" stroke-width="2.2" stroke-linecap="round"/>
+                <circle cx="15.5" cy="19" r="1.6" fill="#F97316"/>
+                <circle cx="20.5" cy="18" r="1.3" fill="#3B2314"/>
+                <circle cx="18" cy="22.2" r="1.5" fill="#F97316"/>
+              </svg>
+            </span>
+            <span class="brand-text">
+              <span class="brand-name light">Snack<span>Hub</span></span>
+              <span class="brand-tagline light">Teman Ngemil Kapan Saja!</span>
+            </span>
+          </a>
+          <p>
+            Toko online makanan ringan modern dengan pilihan snack gurih, pedas, manis, dan paket hemat berkualitas untuk menemani setiap momenmu.
+          </p>
+          <div class="footer-socials">
+            <a href="https://instagram.com/snackhub.id" target="_blank" rel="noopener noreferrer" aria-label="Instagram SnackHub">Instagram</a>
+            <a href="https://tiktok.com/@snackhub.id" target="_blank" rel="noopener noreferrer" aria-label="TikTok SnackHub">TikTok</a>
+            <a href="https://wa.me/6281234567890" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp SnackHub">WhatsApp</a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4>Navigasi</h4>
+          <ul>
+            <li><a href="#home" data-nav="home">Home</a></li>
+            <li><a href="#products" data-nav="products">Katalog Produk</a></li>
+            <li><a href="#about" data-nav="about">Tentang Kami</a></li>
+            <li><a href="#contact" data-nav="contact">Kontak &amp; Informasi</a></li>
+            <li><a href="#history" data-nav="history">Riwayat Transaksi</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Kategori Snack</h4>
+          <ul>
+            <li><button type="button" class="footer-link-btn" data-category-jump="Gurih & Renyah">Gurih &amp; Renyah</button></li>
+            <li><button type="button" class="footer-link-btn" data-category-jump="Pedas">Snack Pedas</button></li>
+            <li><button type="button" class="footer-link-btn" data-category-jump="Manis">Manis &amp; Cookies</button></li>
+            <li><button type="button" class="footer-link-btn" data-category-jump="Paket Hemat">Paket Mix Snack</button></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Informasi Toko</h4>
+          <ul class="footer-contact-list">
+            <li>Email: <a href="mailto:snackhub@example.com">snackhub@example.com</a></li>
+            <li>WhatsApp: <a href="https://wa.me/6281234567890" target="_blank" rel="noopener noreferrer">+62 812-3456-7890</a></li>
+            <li>Senin–Sabtu: 08.00 – 21.00 WIB</li>
+            <li>Minggu: 10.00 – 18.00 WIB</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 <strong>SnackHub</strong> — Project E-Commerce Digital Entrepreneurship. Seluruh transaksi bersifat simulasi.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== CART DRAWER ==================== -->
+  <div class="drawer-overlay" id="cartOverlay" hidden></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-label="Keranjang Belanja" aria-hidden="true">
+    <div class="cart-drawer-header">
+      <div>
+        <h3>Keranjang Belanja</h3>
+        <span class="cart-subtitle" id="cartDrawerSubtitle">0 produk dipilih</span>
+      </div>
+      <button type="button" class="icon-close-btn" id="closeCartBtn" aria-label="Tutup Keranjang">&times;</button>
+    </div>
+
+    <div class="shipping-progress-bar" id="cartShippingBar">
+      <p id="cartShippingText">Belanja Rp50.000 lagi untuk <strong>Gratis Ongkir</strong>!</p>
+      <div class="progress-track">
+        <div class="progress-fill" id="cartShippingFill" style="width: 0%"></div>
+      </div>
+    </div>
+
+    <div class="cart-drawer-body" id="cartItemsContainer">
+      <!-- Rendered by JS -->
+    </div>
+
+    <div class="cart-drawer-empty" id="cartEmptyState" hidden>
+      <div class="empty-icon" aria-hidden="true">
+        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+      </div>
+      <h4>Keranjang Masih Kosong</h4>
+      <p>Yuk pilih makanan ringan favoritmu sekarang sebelum kehabisan!</p>
+      <button type="button" class="btn btn-primary" id="emptyCartShopBtn">Lihat Produk Snack</button>
+    </div>
+
+    <div class="cart-drawer-footer" id="cartFooter">
+      <div class="cart-totals">
+        <div class="cart-total-row">
+          <span>Subtotal</span>
+          <strong id="cartSubtotalDisplay">Rp0</strong>
+        </div>
+        <div class="cart-total-row">
+          <span>Estimasi Ongkir</span>
+          <strong id="cartShippingDisplay">Rp10.000</strong>
+        </div>
+        <div class="cart-total-row grand">
+          <span>Total Pembayaran</span>
+          <strong id="cartTotalDisplay">Rp0</strong>
+        </div>
+      </div>
+      <div class="cart-footer-actions">
+        <button type="button" class="btn btn-primary btn-full" id="proceedCheckoutBtn">
+          Lanjut ke Checkout →
+        </button>
+        <button type="button" class="btn btn-ghost-danger btn-sm btn-full" id="clearCartBtn">
+          Kosongkan Keranjang
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ==================== PRODUCT QUICK DETAIL MODAL ==================== -->
+  <div class="modal-backdrop" id="productModalBackdrop" hidden>
+    <div class="modal-card" id="productModal" role="dialog" aria-modal="true" aria-labelledby="modalProductName">
+      <button type="button" class="icon-close-btn modal-close" id="closeProductModalBtn" aria-label="Tutup Detail Produk">&times;</button>
+      <div class="modal-product-grid" id="productModalBody">
+        <!-- Rendered by JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toastContainer" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="js/script.js" defer></script>
+</body>
+</html>
